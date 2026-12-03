@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=23mm,right=23mm,top=19mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!55!black,citecolor=teal!55!black,
+            urlcolor=teal!55!black]{hyperref}
+\hypersetup{pdftitle={When the ballistic front empties in a synchronously reset run-and-tumble gas},
+            pdfauthor={}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{center}
+  {\LARGE\bfseries When the ballistic front empties in a\\[2pt]
+  synchronously reset run-and-tumble gas\par}
+  \vspace{7pt}
+  {\small Working manuscript \enspace$\cdot$\enspace 3 December 2026}
+\end{center}
+
+\begin{abstract}
+After a common reset, an unreversed particle occupies either ballistic front
+of a one-dimensional run-and-tumble gas. We determine how far the rightmost
+of \(N\) particles lags behind a vacant front in a stationary snapshot.
+For Poisson resets the vacancy probability is of order \(N^{-r/\gamma}\),
+where \(r\) and \(\gamma\) are the reset and reversal rates. The conditional
+gap scales as \(1/\log N\) and its survival law is a power of a modified
+Bessel function. For stretched-exponential reset intervals with exponent
+\(0<\delta<1\), the conditional gap scales as \((\log N)^{1-2\delta}\).
+The limiting gap at \(\delta=1/2\) is proportional to the square of an
+exponentially distributed variable. A regularly varying reset-age tail produces a gap of order
+\(\log N\) with an explicit limiting law. All three behaviours can be
+realised at the same mean reset interval.
+\end{abstract}
+
+\section{A front that can hold many particles}
+Consider \(N\) point particles on a line, each moving at speed \(v\) and
+reversing direction at independent Poisson times of rate \(\gamma>0\).
+At each common reset they return to the origin and draw fresh, independent,
+equiprobable initial signs. Between resets they propagate freely. The
+external reset intervals are independent and identically distributed,
+independent of the paths, and have finite positive mean. We take a snapshot
+of the stationary renewal process. With \(\tau\) the elapsed physical time
+since the last reset, define
+\begin{equation}
+ A=\gamma\tau,\qquad Y_i=\gamma X_i/v,\qquad
+ D_+=A-\max_i Y_i,\qquad D_-=A+\min_i Y_i.       \label{eq:units}
+\end{equation}
+The largest accessible coordinate is \(A\). An empty right front means
+\(E_+=\{D_+>0\}\), with \(E_-\) defined at the left front. The physical
+lag is \((v/\gamma)D_+\). If \(S\) is a full reset interval in units
+of \(1/\gamma\), length bias gives
+\(\bar F(a)=\Prob(A>a)=\E[(S-a)_+]/\E S\). Indeed an interval of length
+\(S\) contributes \((S-a)_+\) units of time with age above \(a\).
+
+Conditioning on \(A\) makes the positions independent. This construction
+has yielded extreme statistics for Brownian, random-velocity ballistic
+and L\'evy resetting gases \cite{biroli}, including general Brownian reset
+clocks \cite{demauro}. For run-and-tumble motion, Evans and Majumdar studied
+one resetting particle \cite{evans}, and Bressloff derived population
+density and moment equations under global resetting \cite{bressloff}.
+Majumdar and Schehr identified run-and-tumble gas observables as a direction
+for study \cite{perspective}. Here the observable is an instantaneous
+distance to the accessible boundary. The literature on the fastest arrival
+at a fixed target also exhibits a ballistic atom \cite{lawley}.
+
+At age \(a>0\), a given particle occupies the right front with probability
+\(q(a)=e^{-a}/2\). Hence the number there is binomial with parameters
+\(N,q(a)\). For every fixed age the rightmost particle therefore sits
+exactly at the front with probability tending to one. The small set of
+snapshots in which it falls behind has different scales for different
+clocks. Put \(L=\log(N/2)\) and \(p_N=\Prob(E_+)\). The medians below are
+in units of \(v/\gamma\) and condition on \(E_+\).
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Reset law & Leading vacancy probability & Order of median gap\\
+\midrule
+Poisson, \(\rho=r/\gamma\)                & \(\Gamma(1+\rho)e^{-\rho L}\) & \(L^{-1}\)\\
+Stretched-exponential intervals, \(0<\delta<1\) & \(\bar F(L)\) & \(L^{1-2\delta}\)\\
+Regularly varying age, \(\beta>0\)       & \(\bar F(L)\) & \(L\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Poisson resets select a thin layer}
+For \(N>2\), the last particle to leave the right front
+leaves at the largest first-reversal time among particles initially moving
+right. Define this time as zero when there are none. Its distribution at
+\(a\geq0\) is \((1-e^{-a}/2)^N\), the lifetime distribution of independent
+components in parallel with a random initial count. At \(a=L+s\) it tends to
+\(\exp(-e^{-s})\). The reset clock samples this maximum and the neighbouring
+particles at the same age.
+
+\begin{theorem}\label{th:poisson}
+For Poisson resets of rate \(r>0\), put \(\rho=r/\gamma\),
+\(H(y)=I_0(\sqrt{2y})\), and \(p_N=\Prob(E_+)\). Then
+\begin{align}
+ p_N&=\rho\,2^\rho B_{1/2}(\rho,N+1)
+       \sim \Gamma(1+\rho)(2/N)^\rho,                      \label{eq:vac}\\
+ \Prob(LD_+>y\mid E_+)&\longrightarrow H(y)^{-\rho},       \label{eq:bessel}\\
+ \frac{\Prob(LD_+>y,\,LD_->z)}{p_N}
+       &\longrightarrow [H(y)+H(z)]^{-\rho},\quad y,z\geq0. \label{eq:joint}
+\end{align}
+Here \(B_x(h,k)=\int_0^x t^{h-1}(1-t)^{k-1}\dd t\).
+In particular \(\Prob(E_-\mid E_+)\to2^{-\rho}\).
+\end{theorem}
+
+\begin{proof}
+The age has density \(\rho e^{-\rho a}\). Integrating \((1-q(a))^N\) with
+\(t=e^{-a}/2\) gives the exact \(p_N\). The exact probability that both
+fronts are empty is \(\rho B_1(\rho,N+1)\), since a particle occupies
+either front with probability \(e^{-a}\).
+
+Write \(F_a(d)=\Prob(a-Y_i\leq d\mid A=a)\). Including the endpoint
+atom, the telegraph propagator \cite{dean} gives for \(0\leq d<2a\)
+\begin{equation}
+ \frac{F_a(d)}{q(a)}
+ =1+\int_0^d\!\left[I_0(w)+a\,\frac{I_1(w)}{w}\right]\dd h,
+ \qquad w=\sqrt{2ah-h^2}.                                \label{eq:strip}
+\end{equation}
+At \(d\geq2a\), \(F_a(d)=1\), including the opposite atom. At a stationary
+snapshot substitute \(u=Nq(a)\), so \(a=L-\log u\). At each fixed \(u>0\),
+put \(h=t/L\) in \eqref{eq:strip}. Then \(a/L\to1\), and
+\begin{equation}
+ \frac{F_a(y/L)}{q(a)}\longrightarrow
+ 1+\int_0^y\frac{I_1(\sqrt{2t})}{\sqrt{2t}}\,\dd t=H(y).
+                                                               \label{eq:local}
+\end{equation}
+The integrand is continuous at the origin with limiting value \(1/2\).
+Given \(a\), all particles avoid this strip with probability
+\((1-F_a(y/L))^N\). It converges to \(e^{-uH(y)}\) and is bounded by
+\(e^{-u}\). The age integral carries the weight
+\(\rho(2/N)^\rho u^{\rho-1}\dd u\) on \(0<u<N/2\). Dominated convergence
+gives \(\rho(2/N)^\rho\Gamma(\rho)H(y)^{-\rho}\) as the leading
+probability. Taking \(y=0\) gives \eqref{eq:vac} and division gives
+\eqref{eq:bessel}. For two edge strips their single-particle probabilities
+add once they are disjoint, which holds eventually for every fixed \(u\).
+The same bound applies even when the strips overlap, giving \eqref{eq:joint}.
+\end{proof}
+
+The Bessel function also identifies which histories populate the narrow
+strip. The individual lag \(a-Y_i\) equals twice the total time spent
+moving left. A particle initially moving right that makes \(2m\) reversals,
+\(m\geq1\), spends a \(\operatorname{Beta}(m,m+1)\) fraction of the time
+moving left, by the uniform spacings of its reversal times. Its contribution
+to \(F_a(y/L)/q(a)\), for fixed \(m,y>0\) and \(a/L\to1\), is
+\[
+ \frac{a^{2m}}{(2m)!}\,
+ \Prob\!\left(\operatorname{Beta}(m,m+1)\leq\frac{y}{2aL}\right)
+ \longrightarrow\frac{(y/2)^m}{(m!)^2}.
+\]
+The unflipped contribution is exactly one. These limiting weights sum to
+\(H(y)\), exhausting the leading strip probability in \eqref{eq:local}.
+Arbitrarily many short leftward excursions contribute at this order.
+
+\newpage
+\section{A critical stretching exponent}
+Take full reset intervals with survival \(\Prob(S>s)=e^{-\kappa s^\delta}\),
+\(\kappa>0\), \(0<\delta<1\). Every interval moment is finite. Write
+\(b_L=L^{1-\delta}/(\kappa\delta)\).
+
+\begin{theorem}\label{th:stretched}
+For this clock \(p_N\sim\bar F(L)\) and, conditional on \(E_+\),
+\begin{equation}
+ \left(\frac{A-L}{b_L},\frac{L D_+}{b_L^2},\frac{L D_-}{b_L^2}\right)
+ \Longrightarrow (Z,Z^2/2,Z^2/2),\qquad Z\sim\operatorname{Exp}(1).
+                                                               \label{eq:stretched}
+\end{equation}
+The gap scale \(b_L^2/L=L^{1-2\delta}/(\kappa\delta)^2\) shrinks for
+\(\delta>1/2\) and grows for \(\delta<1/2\). At \(\delta=1/2\), choosing
+\(\kappa=\sqrt{2}\) gives \(\E S=1\) and \(D_+\Rightarrow Z^2\) under
+the vacancy conditioning.
+\end{theorem}
+
+\begin{proof}
+Integrating the interval survival gives
+\(\bar F(L)\sim b_L e^{-\kappa L^\delta}/\E S\) and
+\(\bar F(L+t b_L)/\bar F(L)\to e^{-t}\) for fixed real \(t\).
+Below \(L-\epsilon b_L\), \(\Prob(E_+\mid A)\leq
+\exp[-e^{\epsilon b_L}]=o(\bar F(L))\). Above \(L+\epsilon b_L\)
+the probability of either front being occupied, integrated over those
+ages, is bounded by \(2e^{-\epsilon b_L}\bar F(L+\epsilon b_L)\).
+The intervening band has relative mass tending to
+\(e^\epsilon-e^{-\epsilon}\). Taking \(\epsilon\downarrow0\) makes
+\(E_+\) interchangeable with \(\{A>L\}\) up to probability
+\(o(\bar F(L))\). This proves the vacancy and age limits.
+
+For \(0<d<a\), set \(w_d=\sqrt{2ad-d^2}\). Changing variables in the
+\(I_1\) term of \eqref{eq:strip}, using \(w'(h)=(a-h)/w(h)\), bounds
+the strip mass by
+\begin{equation}
+ I_0(w_d)\leq F_a(d)/q(a)\leq [a/(a-d)+d]\,I_0(w_d).
+                                                               \label{eq:bounds}
+\end{equation}
+Take \((a-L)/b_L\to t>0\) and \(d=x b_L^2/L\), \(x>0\).
+Then \(w_d/b_L\to\sqrt{2x}\). Since \(b_L\to\infty\), \(b_L=o(L)\),
+and \(\log I_0(w)\sim w\), \eqref{eq:bounds} gives
+\(b_L^{-1}\log(NF_a(d))\to\sqrt{2x}-t\).
+The strip is empty with probability tending to one below \(x=t^2/2\)
+and to zero above it, by the independent-particle void formula.
+This applies on both sides along every such age sequence. Restriction to
+compact \(t\)-intervals in \((0,\infty)\), followed by mixing over the
+age limit, gives \eqref{eq:stretched}.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=0.80\linewidth]{figures/weibull_medians.pdf}
+\end{center}
+\refstepcounter{figure}\label{fig:weibull}
+\noindent{\small\textbf{Figure \thefigure.} Median lag in persistence-length
+units for three clocks with \(\E S=1\). Points are finite-\(N\) integrals.
+Dashed lines give \((\log 2)^2b_L^2/(2L)\). At the critical exponent the
+limiting median is \((\log 2)^2\), about \(0.48045\).}
+
+\newpage
+\section{A power-law reset age exposes the interior}
+Suppose the equilibrium age has a regularly varying survival function,
+\(\bar F(ca)/\bar F(a)\to c^{-\beta}\) for every \(c>0\), with \(\beta>0\).
+It is the tail of the \emph{elapsed age} that enters. For example, full
+intervals with survival \((1+s)^{-1-\beta}\) give \(\bar F(a)=(1+a)^{-\beta}\).
+
+\begin{theorem}\label{th:heavy}
+In this class of clocks \(p_N\sim\bar F(L)\) and
+\(\Prob(E_-\mid E_+)\to1\). Conditional on \(E_+\),
+\begin{equation}
+ \left(\frac{A}{L},\frac{D_+}{L},\frac{D_-}{L}\right)
+ \ \Longrightarrow\ (C,g(C),g(C)),\qquad
+ g(c)=c-\sqrt{2c-1},\quad \Prob(C>c)=c^{-\beta}\quad(c\geq1).
+                                                          \label{eq:heavyjoint}
+\end{equation}
+In particular, for every \(x\geq0\),
+\begin{equation}
+ \Prob(D_+/L>x\mid E_+)\longrightarrow
+       (1+x+\sqrt{2x})^{-\beta}.                         \label{eq:heavy}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix \(0<\epsilon<1\). For \(a<(1-\epsilon)L\) the right vacancy
+probability is at most \(\exp[-e^{\epsilon L}]\). For
+\(a>(1+\epsilon)L\) the probability of any particle at either front is at
+most \(2e^{-\epsilon L}\). The probability of ages in the intervening
+window, divided by \(\bar F(L)\), converges to
+\((1-\epsilon)^{-\beta}-(1+\epsilon)^{-\beta}\). Letting
+\(\epsilon\downarrow0\) shows that replacing \(E_+\), or the joint
+vacancy, by \(\{A>L\}\) costs \(o(\bar F(L))\) in symmetric-difference
+probability. Conditional on \(A>L\), \(A/L\) converges to the stated \(C\).
+
+It remains to locate the particles at ages \(a/L\to c>1\).
+For \(0<z<1\) the one-particle displacement obeys
+\begin{equation}
+ \lim_{a\to\infty}\frac1a\log\Prob(Y_i/a\geq z\mid A=a)
+ =-I(z),\qquad I(z)=1-\sqrt{1-z^2}.                     \label{eq:rate}
+\end{equation}
+For completeness, tilting the two-state velocity generator by the
+displacement gives diagonal entries \(k-1,-k-1\) and off-diagonal
+entries \(1\). Its largest eigenvalue \(-1+\sqrt{1+k^2}\) is the
+scaled cumulant generating function. Its differentiability on the real
+line yields the interior rate \eqref{eq:rate} by Legendre transformation
+\cite{dean}.
+The expected number beyond \(az\) is
+\(\exp\{L[1-cI(z)+o(1)]\}\). Independence makes the probability of
+zero such particles at most the exponential of minus this mean.
+Above the root \(cI(z)=1\), the mean itself bounds the probability of
+any such particle. Thus \(\max_iY_i/L\to\sqrt{2c-1}\) in probability.
+By symmetry and a union bound the analogous left maximum has the same
+limit jointly. This argument applies along every sequence \(a/L\to c>1\),
+hence uniformly on compact \(c\)-intervals inside \((1,\infty)\) for a
+fixed error tolerance, by subsequence compactness. The conditional age
+law puts arbitrarily little mass outside such intervals. Mixing proves
+\eqref{eq:heavyjoint}. Inverting \(x=g(c)\) on \(c\geq1\) gives
+\(c=1+x+\sqrt{2x}\), proving \eqref{eq:heavy}.
+\end{proof}
+
+A quantile is important here. At any finite \(N\), the mean gap is finite
+exactly when \(\E A<\infty\). The upper bound follows from \(D_+\leq2A\).
+At age \(a\), integrating the velocity covariance \(e^{-2|t-s|}\) gives
+\(\E[Y_i^2\mid a]=a-(1-e^{-2a})/2\leq a\). Thus
+\(\Prob(D_+\geq a/2\mid a)\geq1-4N/a\), giving the converse.
+
+\newpage
+\section{Equal mean reset intervals, different measurable gaps}
+Compare rate \(r=\gamma\) with full intervals of survival \((1+s)^{-2}\)
+in dimensionless time. Both clocks have \(\E S=1\). With \(m_N\) the median
+of the physical gap conditional on \(E_+\), the continuous limiting laws give
+\begin{equation}
+ \frac{m_N}{v/\gamma}\sim
+ \begin{cases}
+  1.63424533/L, & \text{Poisson resets},\\
+  (2-\sqrt{3})\,L, & \text{power-law reset intervals}.
+ \end{cases}                                             \label{eq:median}
+\end{equation}
+The first constant solves \(I_0(\sqrt{2y})=2\). For Poisson resets,
+\(U=Ne^{-A}/2\) conditional on \(E_+\) tends to a gamma law of shape
+\(\rho\) and unit rate, by the age integral in Theorem~\ref{th:poisson}.
+Thus the age of a vacant snapshot differs from \(L\) by a tight random
+amount. With a power-law age the excess is itself of order \(L\). It gives
+the fastest particles enough time to lose a finite fraction of their
+maximal possible displacement.
+
+\begin{center}
+\includegraphics[width=0.99\linewidth]{figures/front_laws.pdf}
+\end{center}
+\refstepcounter{figure}\label{fig:fronts}
+\noindent{\small\textbf{Figure \thefigure.} Survival probability of the right gap
+conditional on vacancy for the two clocks in \eqref{eq:median}. Solid
+curves integrate the one-particle propagator at finite \(N\), and dashed
+curves use \eqref{eq:bessel} and \eqref{eq:heavy}. Open circles are independent
+samples at \(N=100\). Bars show \(1.96\) binomial standard errors conditional
+on the observed vacancy count. The horizontal scales differ by \(L^2\).}
+\par\medskip
+The logarithms make extrapolation slow. Write
+\(S_N(y)=\Prob(LD_+>y\mid E_+)\) for a Poisson clock. At each fixed
+\(y\geq0\) and \(\rho>0\), with \(\psi\) the digamma function,
+\begin{equation}
+ S_N(y)=H(y)^{-\rho}
+ \left[1-\frac{\rho y H'(y)}{L H(y)}
+       \{2-\psi(\rho+1)+\log H(y)\}\right]+o(L^{-1}).    \label{eq:correction}
+\end{equation}
+For \(\rho=1,\ y=2,\ N=10^6\), the limiting value is \(0.43868\), the
+corrected value is \(0.38266\), and the finite-\(N\) integral is \(0.38671\).
+At \(N=100\) the integral gives \(0.28998\). Finite-width edge strips can
+be measured even when detecting an exact ballistic particle is impractical.
+
+At \(N=100\) the right front is vacant with probability \(0.0198020\)
+for the Poisson clock and \(0.191052\) for the power-law clock. The
+corresponding probabilities of \emph{both} fronts being vacant are
+\(0.0099010\) and \(0.167917\). With either protocol all particles share
+one age, so a snapshot with one empty front preferentially selects
+realisations in which the opposite front can also be empty.
+
+\newpage
+\appendix
+\section{The logarithmic correction and independent checks}
+At fixed \(u=Nq(a)>0\) put \(a=L-\log u\), \(h=t/L\) in
+\eqref{eq:strip}. Replacing \(w^2=2(a/L)t-t^2/L^2\) by \(2(a/L)t\)
+costs \(O_y(L^{-2})\) for \(a/L\) in a compact neighbourhood of one.
+The integral containing \(I_1\) becomes \(H((a/L)y)-1\).
+The other contributes \(L^{-1}\int_0^y I_0(\sqrt{2t})\dd t
+=2yH'(y)/L\) to first order. Consequently
+\begin{equation}
+ \frac{F_a(y/L)}{q(a)}
+ =H(y)+\frac{yH'(y)}{L}(2-\log u)
+       +O_y\big((1+|\log u|^2)/L^2\big).               \label{eq:firstlocal}
+\end{equation}
+In the age integral, restrict first to \(L^{-K}<u<K\log L\), with
+\(K>\max(2,2/\rho)\). The two discarded tails are \(o(L^{-1})\) in
+the scaled integral by its bound \(u^{\rho-1}e^{-u}\). On the retained
+interval \eqref{eq:firstlocal} is uniform, and replacing the binomial
+void by \(\exp(-NF_a)\) has log error \(O_y(u^2/N)\).
+Expanding this exponential and integrating the remainder against the
+exponentially damped weight gives \(o(L^{-1})\). The correction involves
+\(\int u^\rho e^{-H u}(2-\log u)\dd u\) over \((0,\infty)\).
+Differentiating the gamma integral gives the bracket in
+\eqref{eq:correction}. The denominator at \(y=0\) has no \(L^{-1}\) term.
+
+An independent calculation uses switch times. Given \(k\) flips at age
+\(a\), the \(k+1\) time fractions between flips have the uniform Dirichlet
+law. For \(k\geq1\) their sum over left-moving segments is
+\(\operatorname{Beta}(j,k+1-j)\), where \(j\) counts those segments.
+Twice this sum times \(a\) is the distance to the right front. Summing
+over Poisson counts and both initial signs reproduces \eqref{eq:strip}
+to a maximum absolute error of \(3.7\times10^{-15}\) on the 40 test cases.
+Sampling the same spacings for every particle gives the open circles in
+Fig.~\ref{fig:fronts}. In \(120{,}000\) independent gases per clock,
+\(2{,}420\) Poisson, \(25{,}645\) critical stretched-exponential, and
+\(22{,}873\) power-law snapshots had a vacant right front.
+The accompanying script also tests the two-front probabilities and the
+coefficient of \(L^{-1}\) at three rate ratios.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{biroli} M. Biroli, H. Larralde, S. N. Majumdar and G. Schehr,
+Exact extreme, order, and sum statistics in a class of strongly correlated
+systems, \href{https://doi.org/10.1103/PhysRevE.109.014101}{Phys. Rev. E
+\textbf{109}, 014101 (2024)}.
+\bibitem{demauro} G. de Mauro, M. Biroli, S. N. Majumdar and G. Schehr,
+Dynamically emergent correlations in Brownian particles subject to
+simultaneous non-Poissonian resetting protocols,
+\href{https://doi.org/10.1103/vmhz-6h5s}{Phys. Rev. E \textbf{113}, 014120 (2026)}.
+\bibitem{evans} M. R. Evans and S. N. Majumdar, Run and tumble particle under
+resetting: a renewal approach, \href{https://doi.org/10.1088/1751-8121/aae74e}
+{J. Phys. A \textbf{51}, 475003 (2018)}.
+\bibitem{bressloff} P. C. Bressloff, Stochastic calculus of run-and-tumble
+motion: an applied perspective, \href{https://doi.org/10.1098/rspa.2024.0815}
+{Proc. R. Soc. A \textbf{481}, 20240815 (2025)}.
+\bibitem{perspective} S. N. Majumdar and G. Schehr, Dynamically emergent
+correlations, \href{https://arxiv.org/abs/2603.03162}{EPL \textbf{155}, 11001 (2026)}.
+\bibitem{lawley} S. D. Lawley, Extreme first passage times of piecewise
+deterministic Markov processes, \href{https://arxiv.org/abs/1912.03438}
+{Nonlinearity \textbf{34}, 2750 (2021)}.
+\bibitem{dean} D. S. Dean, S. N. Majumdar and H. Schawe, Position distribution
+in a generalized run-and-tumble process, \href{https://doi.org/10.1103/PhysRevE.103.012130}
+{Phys. Rev. E \textbf{103}, 012130 (2021)}.
+\end{thebibliography}}
+\end{document}
