@@ -37,7 +37,7 @@ The verification program compares the propagator with an independent Poisson-swi
 
 [![Reproduce paper](https://github.com/R1kieL/run-and-tumble-front-vacancies/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/run-and-tumble-front-vacancies/actions/workflows/reproduce.yml?query=branch%3Amain)
 
-**Manuscript.** *When the ballistic front empties in a synchronously reset run-and-tumble gas* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/run-and-tumble-front-vacancies/blob/v0.1/output/pdf/front_vacancies.pdf)
+**Manuscript.** *When the ballistic front empties in a synchronously reset run-and-tumble gas* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/run-and-tumble-front-vacancies/blob/v0.1/output/pdf/front_vacancies.pdf) · [Manuscript BibTeX](CITATION.bib)
 
 **Code.** GitHub’s **Cite this repository** exports the citation for the v0.1 verification code, credited to R1kieL. [Machine-readable citation](CITATION.cff)
 
