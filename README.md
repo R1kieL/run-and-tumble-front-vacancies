@@ -33,6 +33,16 @@ On a POSIX system the virtual-environment interpreter is `.venv/bin/python`. The
 
 The verification program compares the propagator with an independent Poisson-switch-count and beta-occupation calculation. It checks finite-size probabilities by both age and last-reversal integration, tests the logarithmic correction, and samples 120,000 independent 100-particle gases for each of three matched-mean clocks. Seeds are fixed. Large-$N$ curves use numerical quadrature of finite-$N$ formulas. Simulated ensembles are identified in the captions.
 
+## Citation and automated verification
+
+[![Reproduce paper](https://github.com/R1kieL/run-and-tumble-front-vacancies/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/run-and-tumble-front-vacancies/actions/workflows/reproduce.yml?query=branch%3Amain)
+
+**Manuscript.** *When the ballistic front empties in a synchronously reset run-and-tumble gas* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/run-and-tumble-front-vacancies/blob/v0.1/output/pdf/front_vacancies.pdf)
+
+**Code.** GitHub’s **Cite this repository** exports the citation for the v0.1 verification code, credited to R1kieL. [Machine-readable citation](CITATION.cff)
+
+On pushes to `main` and on pull requests, Actions runs the numerical checks, regenerates the vector figures, and compiles the paper from source. It compares the extracted text and every page rendered at 96 dpi with the committed PDF. A successful run provides the rebuilt manuscript, its SHA-256 checksum and the build environment for 30 days. The versioned PDF above remains available independently of these runs.
+
 ## License
 
 The manuscript, its LaTeX source, the original figures, and the documentation are licensed under CC BY 4.0, with attribution to R1kieL. The Python verification and figure-generation code is licensed under the MIT License. [Full license terms](LICENSE)

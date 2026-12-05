@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+title: "Reproduction code for When the ballistic front empties in a synchronously reset run-and-tumble gas"
+message: >-
+  This reference credits the versioned research code. For the unsigned working
+  manuscript, use the title-first reference in the README.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.1"
+date-released: "2026-12-04"
+commit: "e6c43bd42e9648749fcfc859f09cb4642ead3ae8"
+repository-code: "https://github.com/R1kieL/run-and-tumble-front-vacancies"
+url: "https://github.com/R1kieL/run-and-tumble-front-vacancies/tree/v0.1"
+license: MIT
+keywords:
+  - "run-and-tumble particles"
+  - "extreme values"
+abstract: >-
+  AI-assisted numerical verification code accompanying the working manuscript.
+  R1kieL maintains the repository. The manuscript and its original figures
+  are available under CC BY 4.0.
